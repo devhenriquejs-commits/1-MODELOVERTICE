@@ -1,6 +1,7 @@
-/* STUDIO VÉRTICE | SALÃO BETH - SCRIPT PRINCIPAL */
+/* STUDIO VÉRTICE | SALÃO BETH — SCRIPT PRINCIPAL */
 document.addEventListener('DOMContentLoaded', function() {
     const WHATSAPP_NUM = '5511941160739';
+    const HERO_SLIDES = ["https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/hero_salon_interior_1796894042458.jpg","https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_color_balayage_1796894043157.jpg","https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_hair_cut_1796894044038.jpg","https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_makeup_glam_1796894044248.jpg"];
     const SERVICES_DATA = [
   {
     "id": "cortes",
@@ -8,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Cortes de Cabelo",
     "desc": "Diagnóstico capilar e visagismo para harmonizar movimento, volume e praticidade no dia a dia. Inclui higienização relaxante, corte de precisão e finalização modelada.",
     "price": "A partir de R$ 80,00",
-    "img": "img/service_hair_cut_1796894044038.jpg"
+    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_hair_cut_1796894044038.jpg"
   },
   {
     "id": "coloracao",
@@ -16,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Coloração & Luzes",
     "desc": "Técnicas luminosas sob medida — balayage, morena iluminada, loiro perolado e cobertura uniforme — sempre com proteção de fibra para manter o brilho espelhado e a saúde dos fios.",
     "price": "A partir de R$ 180,00",
-    "img": "img/service_color_balayage_1796894043157.jpg"
+    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_color_balayage_1796894043157.jpg"
   },
   {
     "id": "maquiagem",
@@ -24,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Maquiagem Social & Editorial",
     "desc": "Produção completa com preparação de pele hidratante, técnicas de longa duração à prova de lágrimas e fotografia em alta definição, respeitando a identidade de cada rosto.",
     "price": "A partir de R$ 160,00",
-    "img": "img/service_makeup_glam_1796894044248.jpg"
+    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_makeup_glam_1796894044248.jpg"
   },
   {
     "id": "tratamentos",
@@ -32,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Tratamentos Capilares",
     "desc": "Rituais intensivos de recuperação da fibra capilar para devolver elasticidade, maciez e alinhamento aos fios expostos a químicas ou ferramentas térmicas.",
     "price": "A partir de R$ 120,00",
-    "img": "img/about_salon_space_1796894044136.jpg"
+    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/about_salon_space_1796894044136.jpg"
   },
   {
     "id": "manicure",
@@ -40,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Manicure & Pedicure",
     "desc": "Cuidado completo com cutilagem delicada, hidratação profunda e esmaltação clássica ou em gel de longa duração em ambiente higienizado com esterilização rigorosa.",
     "price": "A partir de R$ 35,00",
-    "img": "img/service_manicure_nails_1796894043517.jpg"
+    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_manicure_nails_1796894043517.jpg"
   },
   {
     "id": "sobrancelha",
@@ -48,9 +49,47 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Design de Sobrancelha",
     "desc": "Mapeamento facial milimétrico para valorizar o olhar com naturalidade, alinhamento dos fios e opção de finalização com henna ou tintura suave.",
     "price": "A partir de R$ 150,00",
-    "img": "img/about_salon_space_1796894044136.jpg"
+    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/about_salon_space_1796894044136.jpg"
   }
 ];
+
+    // Vídeo animado em Canvas no fundo do Hero
+    const canvas = document.getElementById('heroVideoCanvas');
+    if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        const imgs = HERO_SLIDES.map(src => { const i = new Image(); i.src = src; return i; });
+        const resize = () => {
+            canvas.width = canvas.offsetWidth || window.innerWidth;
+            canvas.height = canvas.offsetHeight || window.innerHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        let start = performance.now();
+        const drawFrame = (now) => {
+            const elapsed = now - start;
+            const idx = Math.floor(elapsed / 5200) % imgs.length;
+            const nextIdx = (idx + 1) % imgs.length;
+            const prog = (elapsed / 5200) - Math.floor(elapsed / 5200);
+            const cw = canvas.width, ch = canvas.height;
+            ctx.clearRect(0, 0, cw, ch);
+            const drawCover = (img, alpha, zoom) => {
+                if (!img.complete || !img.naturalWidth) return;
+                const r = img.naturalWidth / img.naturalHeight;
+                const cr = cw / ch;
+                const bw = cr > r ? cw : ch * r;
+                const bh = cr > r ? cw / r : ch;
+                const dw = bw * zoom, dh = bh * zoom;
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+                ctx.restore();
+            };
+            drawCover(imgs[idx], 1, 1.03 + prog * 0.08);
+            if (prog > 0.72) drawCover(imgs[nextIdx], (prog - 0.72) / 0.28, 1.02);
+            requestAnimationFrame(drawFrame);
+        };
+        requestAnimationFrame(drawFrame);
+    }
 
     // Menu mobile
     const navToggle = document.getElementById('navToggle');
@@ -73,7 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { passive: true });
     if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Animação suave ao rolar (IntersectionObserver)
+    // Rolagem suave aparecendo aos poucos
     const revealEls = document.querySelectorAll('.servico-card, .reel-card, .produto-card, .beneficio-card, .faq-item');
     if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries, o) => {
@@ -167,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (busca) busca.addEventListener('input', filtrar);
     if (limpar && busca) limpar.addEventListener('click', () => { busca.value = ''; filtrar(); });
 
-    // Carrinho
+    // Carrinho & Modal de Produto
     let carrinho = {};
     try { carrinho = JSON.parse(localStorage.getItem('salaoBethCarrinho2') || '{}'); } catch (e) {}
     const cartPanel = document.getElementById('cartPanel');
@@ -175,6 +214,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const cartItems = document.getElementById('cartItems');
     const cartCount = document.getElementById('cartCount');
     const cartTotal = document.getElementById('cartTotal');
+    const toast = document.getElementById('toast');
+    const toastTexto = document.getElementById('toastTexto');
+    let toastTimer = null;
+    const mostrarToast = (nome) => {
+        if (!toast || !toastTexto) return;
+        toastTexto.textContent = nome + ' adicionado!';
+        toast.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('visible'), 3000);
+    };
     const salvar = () => { try { localStorage.setItem('salaoBethCarrinho2', JSON.stringify(carrinho)); } catch (e) {} };
     const renderCart = () => {
         const ids = Object.keys(carrinho);
@@ -200,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const n = parseFloat(precoTxt.replace(/[^\d,]/g, '').replace(',', '.'));
             const id = 'p-' + idx;
             carrinho[id] = carrinho[id] ? { ...carrinho[id], qtd: carrinho[id].qtd + 1 } : { nome, preco: isNaN(n) ? null : n, qtd: 1 };
-            salvar(); renderCart();
+            salvar(); renderCart(); mostrarToast(nome);
         });
     });
     if (cartItems) cartItems.addEventListener('click', e => {
@@ -210,6 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const abrirCart = () => { cartPanel.classList.add('active'); cartOverlay.classList.add('active'); };
     const fecharCart = () => { cartPanel.classList.remove('active'); cartOverlay.classList.remove('active'); };
     document.getElementById('cartBtn')?.addEventListener('click', abrirCart);
+    document.getElementById('toastVerCarrinho')?.addEventListener('click', abrirCart);
     document.getElementById('cartClose')?.addEventListener('click', fecharCart);
     cartOverlay?.addEventListener('click', fecharCart);
     document.getElementById('cartClear')?.addEventListener('click', () => { carrinho = {}; salvar(); renderCart(); });
