@@ -1,727 +1,223 @@
-
-/**
- * =====================================================
- * SALÃO BETH - BELEZA & ESTILO
- * Script Principal
- * =====================================================
- *
- * ÍNDICE:
- * 1. Menu Mobile
- * 2. Scroll Suave
- * 3. FAQ Acordeão
- * 4. Header, Barra de Progresso, Link Ativo e Voltar ao Topo
- * 5. Animações de Entrada
- * 6. Links WhatsApp (Geral e por Serviço)
- * 7. Mapa (Google Maps)
- * 8. Fotos da Loja
- * 9. Carrinho de Compras + Toast
- * 10. Busca, Filtro e Contador da Loja
- * 11. Modal de Visualização Rápida do Produto
- *
- * =====================================================
- */
-
+/* STUDIO VÉRTICE | SALÃO BETH - SCRIPT PRINCIPAL */
 document.addEventListener('DOMContentLoaded', function() {
+    const WHATSAPP_NUM = '5511941160739';
+    const SERVICES_DATA = [
+  {
+    "id": "cortes",
+    "meta": "01. 45 a 60 min",
+    "title": "Cortes de Cabelo",
+    "desc": "Diagnóstico capilar e visagismo para harmonizar movimento, volume e praticidade no dia a dia. Inclui higienização relaxante, corte de precisão e finalização modelada.",
+    "price": "A partir de R$ 80,00",
+    "img": "img/service_hair_cut_1796894044038.jpg"
+  },
+  {
+    "id": "coloracao",
+    "meta": "02. 2h a 3h",
+    "title": "Coloração & Luzes",
+    "desc": "Técnicas luminosas sob medida — balayage, morena iluminada, loiro perolado e cobertura uniforme — sempre com proteção de fibra para manter o brilho espelhado e a saúde dos fios.",
+    "price": "A partir de R$ 180,00",
+    "img": "img/service_color_balayage_1796894043157.jpg"
+  },
+  {
+    "id": "maquiagem",
+    "meta": "03. 1h15",
+    "title": "Maquiagem Social & Editorial",
+    "desc": "Produção completa com preparação de pele hidratante, técnicas de longa duração à prova de lágrimas e fotografia em alta definição, respeitando a identidade de cada rosto.",
+    "price": "A partir de R$ 160,00",
+    "img": "img/service_makeup_glam_1796894044248.jpg"
+  },
+  {
+    "id": "tratamentos",
+    "meta": "04. 1h a 1h30",
+    "title": "Tratamentos Capilares",
+    "desc": "Rituais intensivos de recuperação da fibra capilar para devolver elasticidade, maciez e alinhamento aos fios expostos a químicas ou ferramentas térmicas.",
+    "price": "A partir de R$ 120,00",
+    "img": "img/about_salon_space_1796894044136.jpg"
+  },
+  {
+    "id": "manicure",
+    "meta": "05. 45 a 60 min",
+    "title": "Manicure & Pedicure",
+    "desc": "Cuidado completo com cutilagem delicada, hidratação profunda e esmaltação clássica ou em gel de longa duração em ambiente higienizado com esterilização rigorosa.",
+    "price": "A partir de R$ 35,00",
+    "img": "img/service_manicure_nails_1796894043517.jpg"
+  },
+  {
+    "id": "sobrancelha",
+    "meta": "06. 40 min",
+    "title": "Design de Sobrancelha",
+    "desc": "Mapeamento facial milimétrico para valorizar o olhar com naturalidade, alinhamento dos fios e opção de finalização com henna ou tintura suave.",
+    "price": "A partir de R$ 150,00",
+    "img": "img/about_salon_space_1796894044136.jpg"
+  }
+];
 
-    /* =====================================================
-       1. MENU MOBILE (HAMBÚRGUER)
-       ===================================================== */
+    // Menu mobile
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
-
     if (navToggle && navMenu) {
-        const fecharMenu = () => {
-            navToggle.classList.remove('active');
-            navMenu.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
-        };
-
-        navToggle.addEventListener('click', function() {
-            const ativo = navToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-            navToggle.setAttribute('aria-expanded', ativo ? 'true' : 'false');
-        });
-
-        navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', fecharMenu);
-        });
-
-        document.addEventListener('click', function(e) {
-            if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
-                fecharMenu();
-            }
+        navToggle.addEventListener('click', () => {
+            const open = navMenu.classList.toggle('active');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
     }
 
-    /* =====================================================
-       2. SCROLL SUAVE
-       ===================================================== */
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            if (href && href !== '#') {
-                const target = document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    const headerEl = document.querySelector('.header');
-                    const headerHeight = headerEl ? headerEl.offsetHeight : 0;
-                    const targetPosition = target.offsetTop - headerHeight;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
-    });
-
-    /* =====================================================
-       3. FAQ ACORDEÃO
-       ===================================================== */
-    const faqItems = document.querySelectorAll('.faq-item');
-
-    faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        if (!question) return;
-
-        question.addEventListener('click', function() {
-            const isActive = item.classList.contains('active');
-
-            faqItems.forEach(otherItem => {
-                otherItem.classList.remove('active');
-                const btn = otherItem.querySelector('.faq-question');
-                if (btn) btn.setAttribute('aria-expanded', 'false');
-            });
-
-            if (!isActive) {
-                item.classList.add('active');
-                question.setAttribute('aria-expanded', 'true');
-            }
-        });
-    });
-
-    /* =====================================================
-       4. HEADER, BARRA DE PROGRESSO, LINK ATIVO E TOPO
-       ===================================================== */
-    const header = document.getElementById('header');
+    // Progresso e voltar ao topo
     const scrollProgress = document.getElementById('scrollProgress');
     const backToTop = document.getElementById('backToTop');
-    const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
-    const secoes = Array.from(navLinks)
-        .map(a => document.querySelector(a.getAttribute('href')))
-        .filter(Boolean);
+    window.addEventListener('scroll', () => {
+        const y = window.pageYOffset;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && h > 0) scrollProgress.style.width = Math.min(100, (y / h) * 100) + '%';
+        if (backToTop) backToTop.classList.toggle('visible', y > 400);
+    }, { passive: true });
+    if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    const atualizarScroll = () => {
-        const currentScroll = window.pageYOffset;
-
-        if (header) {
-            header.classList.toggle('scrolled', currentScroll > 50);
-        }
-
-        if (scrollProgress) {
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? Math.min(100, (currentScroll / docHeight) * 100) : 0;
-            scrollProgress.style.width = pct + '%';
-        }
-
-        if (backToTop) {
-            backToTop.classList.toggle('visible', currentScroll > 400);
-        }
-
-        const headerHeight = header ? header.offsetHeight + 40 : 100;
-        let secaoAtual = secoes[0] ? secoes[0].id : '';
-        secoes.forEach(sec => {
-            if (currentScroll + headerHeight >= sec.offsetTop) {
-                secaoAtual = sec.id;
-            }
-        });
-        navLinks.forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + secaoAtual);
-        });
-    };
-
-    window.addEventListener('scroll', atualizarScroll, { passive: true });
-    atualizarScroll();
-
-    if (backToTop) {
-        backToTop.addEventListener('click', function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    /* =====================================================
-       5. ANIMAÇÕES DE ENTRADA
-       ===================================================== */
-    const animateElements = document.querySelectorAll(
-        '.servico-card, .beneficio-card, .faq-item, .feature, .produto-card, .info-item'
-    );
-
+    // Animação suave ao rolar (IntersectionObserver)
+    const revealEls = document.querySelectorAll('.servico-card, .reel-card, .produto-card, .beneficio-card, .faq-item');
     if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function(entries, obs) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    obs.unobserve(entry.target);
+        const obs = new IntersectionObserver((entries, o) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                    o.unobserve(e.target);
                 }
             });
-        }, {
-            root: null,
-            rootMargin: '0px 0px -30px 0px',
-            threshold: 0.08
-        });
-
-        animateElements.forEach(el => {
+        }, { threshold: 0.08 });
+        revealEls.forEach(el => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(24px)';
+            el.style.transform = 'translateY(20px)';
             el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
-            observer.observe(el);
+            obs.observe(el);
         });
     }
 
-    /* =====================================================
-       6. LINKS WHATSAPP (GERAL E POR SERVIÇO)
-       ===================================================== */
+    // Modal animado ao clicar no serviço
+    const servicoModal = document.getElementById('servicoModal');
+    const servicoModalClose = document.getElementById('servicoModalClose');
     document.querySelectorAll('.servico-card').forEach(card => {
-        const link = card.querySelector('.btn-servico');
-        const titulo = card.querySelector('h3');
-        if (link && titulo) {
-            const msgServico = encodeURIComponent(
-                `Olá! Gostaria de agendar um horário para ${titulo.textContent.trim()} no Salão Beth.`
-            );
-            link.setAttribute('href', `https://wa.me/5511963211919?text=${msgServico}`);
-        }
+        card.addEventListener('click', () => {
+            const s = SERVICES_DATA.find(item => item.id === card.dataset.serviceId);
+            if (!s || !servicoModal) return;
+            document.getElementById('servicoModalImg').src = s.img;
+            document.getElementById('servicoModalMeta').textContent = s.meta;
+            document.getElementById('servicoModalTitulo').textContent = s.title;
+            document.getElementById('servicoModalDesc').textContent = s.desc;
+            document.getElementById('servicoModalPreco').textContent = s.price;
+            document.getElementById('servicoModalWa').href = 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent('Olá! Gostaria de agendar ' + s.title + ' no Salão Beth.');
+            servicoModal.classList.add('active');
+            servicoModal.setAttribute('aria-hidden', 'false');
+        });
+    });
+    if (servicoModalClose && servicoModal) {
+        servicoModalClose.addEventListener('click', () => servicoModal.classList.remove('active'));
+        servicoModal.addEventListener('click', e => { if (e.target === servicoModal) servicoModal.classList.remove('active'); });
+    }
+
+    // FAQ
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const active = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!active) item.classList.add('active');
+        });
     });
 
-    const defaultMessage = encodeURIComponent(
-        'Olá! Gostaria de agendar um horário no Salão Beth.'
-    );
-
-    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-        const currentHref = link.getAttribute('href');
-        if (currentHref && !currentHref.includes('text=')) {
-            link.setAttribute('href', `${currentHref}?text=${defaultMessage}`);
-        }
-    });
-
-    /* =====================================================
-       7. MAPA CLICK (GOOGLE MAPS)
-       ===================================================== */
-    const mapaPlaceholder = document.querySelector('.mapa-placeholder');
-
-    if (mapaPlaceholder) {
-        const abrirMapa = () => {
-            const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' +
-                encodeURIComponent('Rua Ruth Franco Rocha, 250, Vila Batista, Bragança Paulista - SP, 12908-730');
-            window.open(mapsUrl, '_blank', 'noopener');
-        };
-
-        mapaPlaceholder.addEventListener('click', abrirMapa);
-        mapaPlaceholder.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                abrirMapa();
-            }
+    // Mapa
+    const mapa = document.querySelector('.mapa-placeholder');
+    if (mapa) {
+        mapa.addEventListener('click', () => {
+            window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Rua Ruth Franco Rocha, 250, Vila Batista, Bragança Paulista - SP, 12908-730'), '_blank', 'noopener');
         });
     }
 
-    /* =====================================================
-       8. FOTOS DA LOJA
-       ===================================================== */
-    document.querySelectorAll('.produto-image img').forEach(img => {
-        img.addEventListener('error', function() {
-            img.classList.add('sem-foto');
+    // Busca & Filtro da Loja
+    const busca = document.getElementById('lojaBusca');
+    const limpar = document.getElementById('buscaLimpar');
+    const contador = document.getElementById('lojaContador');
+    const vazio = document.getElementById('lojaVazio');
+    let catAtiva = 'todos';
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const filtrar = () => {
+        const termo = norm(busca ? busca.value.trim() : '');
+        if (limpar) limpar.hidden = !termo;
+        let visiveis = 0;
+        const cards = document.querySelectorAll('.produto-card');
+        document.querySelectorAll('.produtos-titulo').forEach(h => {
+            h.hidden = !(catAtiva === 'todos' && !termo);
         });
-        if (img.complete && img.naturalWidth === 0) {
-            img.classList.add('sem-foto');
-        }
+        cards.forEach(c => {
+            const txt = norm(c.textContent || '');
+            const ok = (catAtiva === 'todos' || c.dataset.categoria === catAtiva) && (!termo || txt.includes(termo));
+            c.hidden = !ok;
+            if (ok) visiveis++;
+        });
+        if (vazio) vazio.hidden = visiveis > 0;
+        if (contador) contador.textContent = 'Mostrando ' + visiveis + ' de ' + cards.length + ' produtos';
+    };
+    document.querySelectorAll('.filtro-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            catAtiva = btn.dataset.filtro || 'todos';
+            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.toggle('active', b === btn));
+            filtrar();
+        });
     });
+    if (busca) busca.addEventListener('input', filtrar);
+    if (limpar && busca) limpar.addEventListener('click', () => { busca.value = ''; filtrar(); });
 
-    /* =====================================================
-       9. CARRINHO DE COMPRAS + TOAST
-       ===================================================== */
-    const WHATSAPP_PEDIDOS = '5511963211919';
-    const CHAVE_CARRINHO = 'salaoBethCarrinho2';
-
-    const cartBtn = document.getElementById('cartBtn');
-    const cartCount = document.getElementById('cartCount');
+    // Carrinho
+    let carrinho = {};
+    try { carrinho = JSON.parse(localStorage.getItem('salaoBethCarrinho2') || '{}'); } catch (e) {}
     const cartPanel = document.getElementById('cartPanel');
     const cartOverlay = document.getElementById('cartOverlay');
-    const cartClose = document.getElementById('cartClose');
-    const cartItemsEl = document.getElementById('cartItems');
-    const cartTotalEl = document.getElementById('cartTotal');
-    const cartCheckout = document.getElementById('cartCheckout');
-    const cartClear = document.getElementById('cartClear');
-
-    const toastEl = document.getElementById('toast');
-    const toastTexto = document.getElementById('toastTexto');
-    const toastVerCarrinho = document.getElementById('toastVerCarrinho');
-    let toastTimer = null;
-
-    const mostrarToast = (nomeProduto) => {
-        if (!toastEl || !toastTexto) return;
-        toastTexto.textContent = `"${nomeProduto}" adicionado!`;
-        toastEl.classList.add('visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toastEl.classList.remove('visible');
-        }, 3200);
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const salvar = () => { try { localStorage.setItem('salaoBethCarrinho2', JSON.stringify(carrinho)); } catch (e) {} };
+    const renderCart = () => {
+        const ids = Object.keys(carrinho);
+        let qty = 0, total = 0;
+        cartItems.innerHTML = ids.length ? '' : '<p>Sua sacola está vazia.</p>';
+        ids.forEach(id => {
+            const item = carrinho[id];
+            qty += item.qtd;
+            if (item.preco) total += item.preco * item.qtd;
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = '<div><strong>' + item.nome + '</strong><br><small>' + item.qtd + 'x</small></div><button type="button" data-del="' + id + '">✕</button>';
+            cartItems.appendChild(div);
+        });
+        if (cartCount) cartCount.textContent = String(qty);
+        if (cartTotal) cartTotal.textContent = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     };
-
-    let adicionarItemAoCarrinho = null;
-
-    if (cartBtn && cartPanel && cartItemsEl && cartTotalEl && cartCount) {
-        let carrinho = {};
-        const cards = document.querySelectorAll('.produto-card');
-
-        const idDoCard = (card, posicao) => {
-            const img = card.querySelector('.produto-image img');
-            const src = img ? img.getAttribute('src') : '';
-            const arquivo = src ? src.match(/([^\/]+)\.[a-z0-9]+$/i) : null;
-            return arquivo ? arquivo[1] : 'produto-' + (posicao + 1);
-        };
-
-        const cardsPorId = {};
-        cards.forEach((card, i) => {
-            cardsPorId[idDoCard(card, i)] = card;
-        });
-
-        const lerPreco = (texto) => {
-            if (!texto || /consulta/i.test(texto)) return null;
-            const limpo = texto.replace(/[^\d,]/g, '').replace(',', '.');
-            const n = parseFloat(limpo);
-            return isNaN(n) || n <= 0 ? null : n;
-        };
-
-        const formatarPreco = (valor) =>
-            valor === null
-                ? 'Sob consulta'
-                : valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-        const salvar = () => {
-            try {
-                localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
-            } catch (e) {
-                /* sem armazenamento local */
-            }
-        };
-
-        const carregar = () => {
-            try {
-                const salvo = JSON.parse(localStorage.getItem(CHAVE_CARRINHO));
-                if (salvo && typeof salvo === 'object') {
-                    Object.keys(salvo).forEach(id => {
-                        const item = salvo[id];
-                        if (item && item.qtd > 0 && typeof item.nome === 'string') {
-                            carrinho[id] = {
-                                nome: item.nome,
-                                preco: item.preco === null ? null : (Number(item.preco) || null),
-                                qtd: Math.floor(item.qtd),
-                                img: typeof item.img === 'string' ? item.img : ''
-                            };
-                        }
-                    });
-                }
-            } catch (e) {
-                carrinho = {};
-            }
-
-            Object.keys(carrinho).forEach(id => {
-                const card = cardsPorId[id];
-                if (card) {
-                    const imgEl = card.querySelector('.produto-image img');
-                    const h3El = card.querySelector('h3');
-                    const precoEl = card.querySelector('.preco');
-                    if (h3El) carrinho[id].nome = h3El.textContent.trim();
-                    if (precoEl) carrinho[id].preco = lerPreco(precoEl.textContent);
-                    carrinho[id].img = imgEl ? (imgEl.getAttribute('src') || '') : '';
-                }
-            });
-        };
-
-        const desenhar = () => {
-            const ids = Object.keys(carrinho);
-            let total = 0;
-            let quantidade = 0;
-            let temConsulta = false;
-
-            cartItemsEl.innerHTML = '';
-
-            if (ids.length === 0) {
-                const vazio = document.createElement('p');
-                vazio.className = 'cart-empty';
-                vazio.textContent = 'Seu carrinho está vazio.';
-                cartItemsEl.appendChild(vazio);
-            }
-
-            ids.forEach(id => {
-                const item = carrinho[id];
-                if (item.preco === null) {
-                    temConsulta = true;
-                } else {
-                    total += item.preco * item.qtd;
-                }
-                quantidade += item.qtd;
-
-                const linha = document.createElement('div');
-                linha.className = 'cart-item';
-
-                if (item.img) {
-                    const thumb = document.createElement('img');
-                    thumb.className = 'cart-item-thumb';
-                    thumb.src = item.img;
-                    thumb.alt = item.nome;
-                    thumb.addEventListener('error', () => thumb.remove());
-                    linha.appendChild(thumb);
-                }
-
-                const info = document.createElement('div');
-                info.className = 'cart-item-info';
-                const nome = document.createElement('strong');
-                nome.textContent = item.nome;
-                const preco = document.createElement('span');
-                preco.textContent = formatarPreco(item.preco);
-                info.appendChild(nome);
-                info.appendChild(preco);
-
-                const controle = document.createElement('div');
-                controle.className = 'cart-item-qty';
-
-                const menos = document.createElement('button');
-                menos.type = 'button';
-                menos.textContent = '−';
-                menos.dataset.acao = 'menos';
-                menos.dataset.id = id;
-                menos.setAttribute('aria-label', 'Diminuir quantidade');
-
-                const qtd = document.createElement('span');
-                qtd.textContent = String(item.qtd);
-
-                const mais = document.createElement('button');
-                mais.type = 'button';
-                mais.textContent = '+';
-                mais.dataset.acao = 'mais';
-                mais.dataset.id = id;
-                mais.setAttribute('aria-label', 'Aumentar quantidade');
-
-                controle.appendChild(menos);
-                controle.appendChild(qtd);
-                controle.appendChild(mais);
-
-                const remover = document.createElement('button');
-                remover.type = 'button';
-                remover.className = 'cart-remove';
-                remover.textContent = '✕';
-                remover.dataset.acao = 'remover';
-                remover.dataset.id = id;
-                remover.setAttribute('aria-label', 'Remover item');
-
-                linha.appendChild(info);
-                linha.appendChild(controle);
-                linha.appendChild(remover);
-                cartItemsEl.appendChild(linha);
-            });
-
-            if (ids.length === 0) {
-                cartTotalEl.textContent = formatarPreco(0);
-            } else if (temConsulta && total === 0) {
-                cartTotalEl.textContent = 'Sob consulta';
-            } else if (temConsulta) {
-                cartTotalEl.textContent = `${formatarPreco(total)} + itens sob consulta`;
-            } else {
-                cartTotalEl.textContent = formatarPreco(total);
-            }
-
-            cartCount.textContent = String(quantidade);
-            cartCount.classList.toggle('visible', quantidade > 0);
-            if (cartCheckout) cartCheckout.disabled = ids.length === 0;
-            if (cartClear) cartClear.style.display = ids.length === 0 ? 'none' : '';
-        };
-
-        const abrir = () => {
-            if (toastEl) toastEl.classList.remove('visible');
-            cartPanel.classList.add('active');
-            if (cartOverlay) cartOverlay.classList.add('active');
-            cartPanel.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        };
-
-        const fechar = () => {
-            if (!cartPanel.classList.contains('active')) return;
-            cartPanel.classList.remove('active');
-            if (cartOverlay) cartOverlay.classList.remove('active');
-            cartPanel.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        };
-
-        adicionarItemAoCarrinho = (card) => {
-            const id = idDoCard(card, Array.from(cards).indexOf(card));
-            const h3El = card.querySelector('h3');
-            const precoEl = card.querySelector('.preco');
-            const imgEl = card.querySelector('.produto-image img');
-
-            const nome = h3El ? h3El.textContent.trim() : 'Produto';
-            const preco = precoEl ? lerPreco(precoEl.textContent) : null;
-            const img = imgEl ? (imgEl.getAttribute('src') || '') : '';
-
-            if (carrinho[id]) {
-                carrinho[id].qtd += 1;
-            } else {
-                carrinho[id] = { nome, preco, qtd: 1, img };
-            }
-
-            salvar();
-            desenhar();
-            mostrarToast(nome);
-        };
-
-        document.querySelectorAll('.btn-carrinho').forEach(botao => {
-            botao.addEventListener('click', function() {
-                const card = botao.closest('.produto-card');
-                if (!card) return;
-                adicionarItemAoCarrinho(card);
-
-                const textoOriginal = 'Adicionar ao carrinho';
-                botao.textContent = 'Adicionado ✓';
-                setTimeout(() => {
-                    botao.textContent = textoOriginal;
-                }, 1200);
-            });
-        });
-
-        cartItemsEl.addEventListener('click', function(e) {
-            const botao = e.target.closest('button[data-acao]');
-            if (!botao) return;
-
-            const id = botao.dataset.id;
-            if (!id || !carrinho[id]) return;
-
-            if (botao.dataset.acao === 'mais') {
-                carrinho[id].qtd += 1;
-            } else if (botao.dataset.acao === 'menos') {
-                carrinho[id].qtd -= 1;
-                if (carrinho[id].qtd <= 0) delete carrinho[id];
-            } else if (botao.dataset.acao === 'remover') {
-                delete carrinho[id];
-            }
-
-            salvar();
-            desenhar();
-        });
-
-        cartBtn.addEventListener('click', abrir);
-        if (cartClose) cartClose.addEventListener('click', fechar);
-        if (cartOverlay) cartOverlay.addEventListener('click', fechar);
-        if (toastVerCarrinho) toastVerCarrinho.addEventListener('click', abrir);
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') fechar();
-        });
-
-        if (cartClear) {
-            cartClear.addEventListener('click', function() {
-                carrinho = {};
-                salvar();
-                desenhar();
-            });
-        }
-
-        if (cartCheckout) {
-            cartCheckout.addEventListener('click', function() {
-                const ids = Object.keys(carrinho);
-                if (ids.length === 0) return;
-
-                let mensagem = 'Olá! Gostaria de saber se você possui esses produtos disponíveis no Salão Beth:\n\n';
-                ids.forEach(id => {
-                    const item = carrinho[id];
-                    const valorTxt = item.preco === null ? ' (sob consulta)' : ` (${formatarPreco(item.preco)} un.)`;
-                    mensagem += `${item.qtd}x ${item.nome}${valorTxt}\n`;
-                });
-
-                window.open(
-                    'https://wa.me/' + WHATSAPP_PEDIDOS + '?text=' + encodeURIComponent(mensagem),
-                    '_blank',
-                    'noopener'
-                );
-            });
-        }
-
-        carregar();
-        desenhar();
-    }
-
-    /* =====================================================
-       10. BUSCA, FILTRO E CONTADOR DA LOJA
-       ===================================================== */
-    const filtroBotoes = document.querySelectorAll('.filtro-btn');
-    const campoBusca = document.getElementById('lojaBusca');
-    const buscaLimpar = document.getElementById('buscaLimpar');
-    const avisoVazio = document.getElementById('lojaVazio');
-    const lojaContador = document.getElementById('lojaContador');
-    const itensFiltraveis = document.querySelectorAll('.produtos-grid [data-categoria]');
-    const totalProdutos = document.querySelectorAll('.produtos-grid .produto-card').length;
-    let categoriaAtiva = 'todos';
-
-    const normalizar = (texto) => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-    const aplicarFiltro = () => {
-        const valorBusca = campoBusca ? campoBusca.value.trim() : '';
-        const termos = normalizar(valorBusca).split(/\s+/).filter(Boolean);
-        let encontrados = 0;
-
-        if (buscaLimpar) {
-            buscaLimpar.hidden = valorBusca.length === 0;
-        }
-
-        itensFiltraveis.forEach(item => {
-            if (item.classList.contains('produtos-titulo')) {
-                item.hidden = !(categoriaAtiva === 'todos' && termos.length === 0);
-                return;
-            }
-
-            const nome = item.querySelector('h3');
-            const descricao = item.querySelector('.produto-descricao');
-            const texto = normalizar((nome ? nome.textContent : '') + ' ' + (descricao ? descricao.textContent : ''));
-
-            const daCategoria = categoriaAtiva === 'todos' || item.dataset.categoria === categoriaAtiva;
-            const bateBusca = termos.every(termo => texto.includes(termo));
-            const mostrar = daCategoria && bateBusca;
-            item.hidden = !mostrar;
-
-            if (mostrar) {
-                encontrados++;
-                item.classList.add('in-view');
-                item.style.opacity = '1';
-                item.style.transform = 'translateY(0)';
-            }
-        });
-
-        if (avisoVazio) avisoVazio.hidden = encontrados > 0;
-        if (lojaContador) {
-            lojaContador.textContent = encontrados === totalProdutos
-                ? `Mostrando todos os ${totalProdutos} produtos`
-                : `Mostrando ${encontrados} de ${totalProdutos} produtos`;
-        }
-    };
-
-    filtroBotoes.forEach(botao => {
-        botao.addEventListener('click', function() {
-            categoriaAtiva = botao.dataset.filtro || 'todos';
-            filtroBotoes.forEach(b => {
-                b.classList.toggle('active', b === botao);
-                b.setAttribute('aria-pressed', b === botao ? 'true' : 'false');
-            });
-            aplicarFiltro();
+    document.querySelectorAll('.btn-carrinho').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.produto-card');
+            const nome = card.querySelector('h3').textContent.trim();
+            const precoTxt = card.querySelector('.preco').textContent;
+            const n = parseFloat(precoTxt.replace(/[^\d,]/g, '').replace(',', '.'));
+            const id = 'p-' + idx;
+            carrinho[id] = carrinho[id] ? { ...carrinho[id], qtd: carrinho[id].qtd + 1 } : { nome, preco: isNaN(n) ? null : n, qtd: 1 };
+            salvar(); renderCart();
         });
     });
-
-    if (campoBusca) {
-        campoBusca.addEventListener('input', aplicarFiltro);
-    }
-
-    if (buscaLimpar && campoBusca) {
-        buscaLimpar.addEventListener('click', function() {
-            campoBusca.value = '';
-            campoBusca.focus();
-            aplicarFiltro();
-        });
-    }
-
-    aplicarFiltro();
-
-    /* =====================================================
-       11. MODAL DE VISUALIZAÇÃO RÁPIDA DO PRODUTO
-       ===================================================== */
-    const modal = document.getElementById('produtoModal');
-    const modalClose = document.getElementById('modalClose');
-    const modalImg = document.getElementById('modalImg');
-    const modalCategoria = document.getElementById('modalCategoria');
-    const modalTitulo = document.getElementById('modalTitulo');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalPreco = document.getElementById('modalPreco');
-    const modalAddCart = document.getElementById('modalAddCart');
-    const modalWhatsapp = document.getElementById('modalWhatsapp');
-
-    const nomesCategorias = {
-        shampoo: 'Shampoo e Condicionador',
-        mascaras: 'Máscaras e Tratamentos',
-        cremes: 'Cremes e Óleos Corporais',
-        sabonetes: 'Sabonetes',
-        desodorantes: 'Desodorantes',
-        solar: 'Protetor Solar',
-        perfumaria: 'Perfumaria'
-    };
-
-    let cardAtualModal = null;
-
-    const fecharModal = () => {
-        if (!modal) return;
-        modal.classList.remove('active');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        cardAtualModal = null;
-    };
-
-    if (modal) {
-        document.querySelectorAll('.produto-card .produto-image').forEach(imgWrap => {
-            imgWrap.addEventListener('click', function() {
-                const card = imgWrap.closest('.produto-card');
-                const img = imgWrap.querySelector('img');
-                if (!card || !img || img.classList.contains('sem-foto')) return;
-
-                cardAtualModal = card;
-                const cat = card.dataset.categoria || '';
-                const h3El = card.querySelector('h3');
-                const descEl = card.querySelector('.produto-descricao');
-                const precoEl = card.querySelector('.preco');
-                const whatsLink = card.querySelector('.btn-whatsapp');
-
-                const titulo = h3El ? h3El.textContent.trim() : '';
-                const desc = descEl ? descEl.textContent.trim() : '';
-                const precoTxt = precoEl ? precoEl.textContent.trim() : '';
-
-                if (modalImg) {
-                    modalImg.src = img.getAttribute('src') || '';
-                    modalImg.alt = titulo;
-                }
-                if (modalCategoria) modalCategoria.textContent = nomesCategorias[cat] || 'Loja Salão Beth';
-                if (modalTitulo) modalTitulo.textContent = titulo;
-                if (modalDesc) modalDesc.textContent = desc;
-                if (modalPreco) {
-                    modalPreco.textContent = precoTxt;
-                    modalPreco.className = precoEl && precoEl.classList.contains('preco-consulta')
-                        ? 'preco preco-consulta'
-                        : 'preco';
-                }
-                if (modalWhatsapp) {
-                    modalWhatsapp.href = whatsLink ? (whatsLink.getAttribute('href') || '#') : '#';
-                }
-
-                modal.classList.add('active');
-                modal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        if (modalAddCart) {
-            modalAddCart.addEventListener('click', function() {
-                if (cardAtualModal && adicionarItemAoCarrinho) {
-                    adicionarItemAoCarrinho(cardAtualModal);
-                    fecharModal();
-                }
-            });
-        }
-
-        if (modalClose) modalClose.addEventListener('click', fecharModal);
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) fecharModal();
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                fecharModal();
-            }
-        });
-    }
-
+    if (cartItems) cartItems.addEventListener('click', e => {
+        const id = e.target.dataset.del;
+        if (id && carrinho[id]) { delete carrinho[id]; salvar(); renderCart(); }
+    });
+    const abrirCart = () => { cartPanel.classList.add('active'); cartOverlay.classList.add('active'); };
+    const fecharCart = () => { cartPanel.classList.remove('active'); cartOverlay.classList.remove('active'); };
+    document.getElementById('cartBtn')?.addEventListener('click', abrirCart);
+    document.getElementById('cartClose')?.addEventListener('click', fecharCart);
+    cartOverlay?.addEventListener('click', fecharCart);
+    document.getElementById('cartClear')?.addEventListener('click', () => { carrinho = {}; salvar(); renderCart(); });
+    document.getElementById('cartCheckout')?.addEventListener('click', () => {
+        const ids = Object.keys(carrinho);
+        if (!ids.length) return;
+        const msg = 'Olá! Gostaria de pedir no Salão Beth:\n\n' + ids.map(id => carrinho[id].qtd + 'x ' + carrinho[id].nome).join('\n');
+        window.open('https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+    renderCart();
 });
