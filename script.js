@@ -1,7 +1,7 @@
 /* STUDIO VÉRTICE | SALÃO BETH — SCRIPT PRINCIPAL */
 document.addEventListener('DOMContentLoaded', function() {
     const WHATSAPP_NUM = '5511941160739';
-    const HERO_SLIDES = ["https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/hero_salon_interior_1796894042458.jpg","https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_color_balayage_1796894043157.jpg","https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_hair_cut_1796894044038.jpg","https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_makeup_glam_1796894044248.jpg"];
+    const HERO_SLIDES = ["hero_salon_interior_1796894042458.jpg","service_color_balayage_1796894043157.jpg","service_hair_cut_1796894044038.jpg","service_makeup_glam_1796894044248.jpg"];
     const SERVICES_DATA = [
   {
     "id": "cortes",
@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Cortes de Cabelo",
     "desc": "Diagnóstico capilar e visagismo para harmonizar movimento, volume e praticidade no dia a dia. Inclui higienização relaxante, corte de precisão e finalização modelada.",
     "price": "A partir de R$ 80,00",
-    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_hair_cut_1796894044038.jpg"
+    "img": "service_hair_cut_1796894044038.jpg"
   },
   {
     "id": "coloracao",
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Coloração & Luzes",
     "desc": "Técnicas luminosas sob medida — balayage, morena iluminada, loiro perolado e cobertura uniforme — sempre com proteção de fibra para manter o brilho espelhado e a saúde dos fios.",
     "price": "A partir de R$ 180,00",
-    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_color_balayage_1796894043157.jpg"
+    "img": "service_color_balayage_1796894043157.jpg"
   },
   {
     "id": "maquiagem",
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Maquiagem Social & Editorial",
     "desc": "Produção completa com preparação de pele hidratante, técnicas de longa duração à prova de lágrimas e fotografia em alta definição, respeitando a identidade de cada rosto.",
     "price": "A partir de R$ 160,00",
-    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_makeup_glam_1796894044248.jpg"
+    "img": "service_makeup_glam_1796894044248.jpg"
   },
   {
     "id": "tratamentos",
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Tratamentos Capilares",
     "desc": "Rituais intensivos de recuperação da fibra capilar para devolver elasticidade, maciez e alinhamento aos fios expostos a químicas ou ferramentas térmicas.",
     "price": "A partir de R$ 120,00",
-    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/about_salon_space_1796894044136.jpg"
+    "img": "about_salon_space_1796894044136.jpg"
   },
   {
     "id": "manicure",
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Manicure & Pedicure",
     "desc": "Cuidado completo com cutilagem delicada, hidratação profunda e esmaltação clássica ou em gel de longa duração em ambiente higienizado com esterilização rigorosa.",
     "price": "A partir de R$ 35,00",
-    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/service_manicure_nails_1796894043517.jpg"
+    "img": "service_manicure_nails_1796894043517.jpg"
   },
   {
     "id": "sobrancelha",
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
     "title": "Design de Sobrancelha",
     "desc": "Mapeamento facial milimétrico para valorizar o olhar com naturalidade, alinhamento dos fios e opção de finalização com henna ou tintura suave.",
     "price": "A partir de R$ 150,00",
-    "img": "https://ais-dev-tncdwyunf7l67oevnhb6yt-555263437747.us-west1.run.app/src/assets/images/about_salon_space_1796894044136.jpg"
+    "img": "about_salon_space_1796894044136.jpg"
   }
 ];
 
@@ -71,21 +71,24 @@ document.addEventListener('DOMContentLoaded', function() {
             const nextIdx = (idx + 1) % imgs.length;
             const prog = (elapsed / 5200) - Math.floor(elapsed / 5200);
             const cw = canvas.width, ch = canvas.height;
-            ctx.clearRect(0, 0, cw, ch);
-            const drawCover = (img, alpha, zoom) => {
-                if (!img.complete || !img.naturalWidth) return;
-                const r = img.naturalWidth / img.naturalHeight;
-                const cr = cw / ch;
-                const bw = cr > r ? cw : ch * r;
-                const bh = cr > r ? cw / r : ch;
-                const dw = bw * zoom, dh = bh * zoom;
-                ctx.save();
-                ctx.globalAlpha = alpha;
-                ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-                ctx.restore();
-            };
-            drawCover(imgs[idx], 1, 1.03 + prog * 0.08);
-            if (prog > 0.72) drawCover(imgs[nextIdx], (prog - 0.72) / 0.28, 1.02);
+            const anyLoaded = imgs.some(i => i.complete && i.naturalWidth > 0);
+            if (anyLoaded) {
+                ctx.clearRect(0, 0, cw, ch);
+                const drawCover = (img, alpha, zoom) => {
+                    if (!img.complete || !img.naturalWidth) return;
+                    const r = img.naturalWidth / img.naturalHeight;
+                    const cr = cw / ch;
+                    const bw = cr > r ? cw : ch * r;
+                    const bh = cr > r ? cw / r : ch;
+                    const dw = bw * zoom, dh = bh * zoom;
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+                    ctx.restore();
+                };
+                drawCover(imgs[idx], 1, 1.03 + prog * 0.08);
+                if (prog > 0.72) drawCover(imgs[nextIdx], (prog - 0.72) / 0.28, 1.02);
+            }
             requestAnimationFrame(drawFrame);
         };
         requestAnimationFrame(drawFrame);
@@ -123,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     o.unobserve(e.target);
                 }
             });
-        }, { threshold: 0.08 });
+        }, { rootMargin: '60px 0px', threshold: 0.04 });
         revealEls.forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(20px)';
